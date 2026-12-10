@@ -95,14 +95,16 @@ const 小榜名次对应的奖励 = {
   },
 };
 const 名字映射 = {};
-const 名字id映射 = {};
+const 名字详情映射 = {};
 nameList.forEach((element) => {
-  名字id映射[element.名字[0]] = element.id;
+  名字详情映射[element.名字[0]] = {
+    id: element.id,
+    是否移民: element.是否移民,
+  };
   element.名字.forEach((item) => {
     名字映射[item] = element.名字[0];
   });
 });
-
 const 国战榜单积分详情 = ListDetails[0].最强王国;
 const 各榜单转换比例 = Object.fromEntries(
   Object.entries(ListDetails[1]).map(([key, value]) => {
@@ -344,6 +346,8 @@ const 最终数据 = Object.entries(objData)
     const 综合积分 = Number((总积分 - 小榜积分).toFixed(2));
     const item = {
       名字: key,
+      id: 名字详情映射[key]?.id || '',
+      是否移民: 名字详情映射[key]?.是否移民 ? 1 : 0,
       ...value,
       总积分,
       小榜积分,
@@ -355,6 +359,7 @@ const 最终数据 = Object.entries(objData)
     return obj;
   })
   .sort((a, b) => b.总积分 - a.总积分)
+  .sort((a, b) => a.是否移民 - b.是否移民)
   .map((item, index, arr) => {
     const obj = { ...item };
     const 第一名积分 = arr[0].总积分;
@@ -422,7 +427,6 @@ const 最终数据 = Object.entries(objData)
     }
     return obj;
   });
-
 function sortData(data: []) {
   const obj = {
     1: [],
@@ -559,8 +563,8 @@ const TableList: React.FC<unknown> = () => {
       dataIndex: '名字',
       valueType: 'text',
       render(dom, entity) {
-        if (名字id映射[dom]) {
-          return <Tooltip title={'id:' + 名字id映射[dom]}>{dom}</Tooltip>;
+        if (entity.id) {
+          return <Tooltip title={'id:' + entity.id}>{dom}</Tooltip>;
         }
         return <div style={{ color: 'red' }}>{dom}</div>;
       },
@@ -651,6 +655,16 @@ const TableList: React.FC<unknown> = () => {
       title: '备注',
       dataIndex: '备注',
       valueType: 'text',
+    },
+    {
+      title: '是否移民',
+      dataIndex: '是否移民',
+      render(dom, entity) {
+        if (dom) {
+          return '是';
+        }
+        return '否';
+      },
     },
   ];
 
