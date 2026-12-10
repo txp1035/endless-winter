@@ -10,7 +10,8 @@ import 国战20260718 from './国战20260718.json';
 import 国战20260816 from './国战20260816.json';
 import 国战20260912 from './国战20260912.json';
 import 国战20261012 from './国战20261012.json';
-import 国战20261105 from './国战20261105 .json';
+import 国战20261105 from './国战20261105.json';
+import 国战20261207 from './国战20261207.json';
 
 const obj = IS_DEV
   ? {
@@ -31,4 +32,5 @@ console.log(obj);
 export default {
   // ...obj,
   '2026-11-05国战': 国战20261105,
+  '2026-12-07国战': 国战20261207,
 };
